@@ -947,11 +947,12 @@ class WebIDSIPS:
 
             fd, tmp_name = tempfile.mkstemp(prefix=".nginx_deny_", suffix=".tmp", dir=str(path.parent))
             try:
-                try:
-                    os.chmod(fd, 0o640)
-                except OSError:
-                    pass
                 with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    if os.chmod in os.supports_fd:
+                        try:
+                            os.chmod(fh.fileno(), 0o640)
+                        except OSError:
+                            pass
                     fh.write(content)
                     fh.flush()
                     os.fsync(fh.fileno())
