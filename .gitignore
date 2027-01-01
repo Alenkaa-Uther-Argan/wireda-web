@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+sim_output/
+alerts_*.jsonl
+blocked_ips_nginx.conf
+.nginx_deny_*.tmp
+.env
